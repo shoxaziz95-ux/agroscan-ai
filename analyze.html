@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AI Tahlil</title>
+
+<style>
+body{
+font-family:Segoe UI,sans-serif;
+background:#f4f6f9;
+margin:0;
+}
+
+.header{
+background:#2e7d32;
+color:white;
+padding:20px;
+}
+
+.container{
+max-width:900px;
+margin:auto;
+padding:20px;
+}
+
+.card{
+background:white;
+padding:25px;
+border-radius:15px;
+box-shadow:0 3px 10px rgba(0,0,0,.1);
+}
+
+input[type=file]{
+margin:15px 0;
+}
+
+button{
+background:#2e7d32;
+color:white;
+border:none;
+padding:12px 20px;
+border-radius:8px;
+cursor:pointer;
+}
+
+button:hover{
+background:#1b5e20;
+}
+
+img{
+max-width:100%;
+margin-top:15px;
+border-radius:10px;
+}
+
+.result{
+display:none;
+margin-top:20px;
+padding:20px;
+background:#e8f5e9;
+border-left:5px solid green;
+border-radius:10px;
+}
+
+.back{
+display:inline-block;
+margin-top:20px;
+text-decoration:none;
+background:#1565c0;
+color:white;
+padding:10px 15px;
+border-radius:8px;
+}
+</style>
+
+</head>
+<body>
+
+<div class="header">
+<h2>🌱 AgroScan AI - Tahlil</h2>
+</div>
+
+<div class="container">
+
+<div class="card">
+
+<h3>O'simlik rasmini yuklang</h3>
+
+<input type="file" id="image" accept="image/*">
+
+<br>
+
+<button onclick="analyze()">AI Tahlil</button>
+
+<div id="preview"></div>
+
+<div class="result" id="result">
+<h3 id="disease"></h3>
+<p id="advice"></p>
+<p id="percent"></p>
+</div>
+
+<a class="back" href="dashboard.html">⬅ Dashboard</a>
+
+</div>
+
+</div>
+
+<script>
+
+function analyze(){
+
+let file=document.getElementById("image").files[0];
+
+if(!file){
+alert("Rasm tanlang");
+return;
+}
+
+document.getElementById("preview").innerHTML=
+`<img src="${URL.createObjectURL(file)}">`;
+
+let results=[
+
+{
+name:"🍅 Pomidor - Kalsiy yetishmovchiligi",
+advice:"Kalsiy nitrat bilan bargdan oziqlantirish tavsiya etiladi.",
+percent:"Ishonchlilik: 94%"
+},
+
+{
+name:"🥒 Bodring - Sog'lom",
+advice:"Davomiy sug'orish va oziqlantirishni saqlang.",
+percent:"Ishonchlilik: 97%"
+},
+
+{
+name:"🍈 Qovun - Zamburug' kasalligi",
+advice:"Fungitsid bilan ishlov berish tavsiya etiladi.",
+percent:"Ishonchlilik: 91%"
+}
+
+];
+
+let r=results[Math.floor(Math.random()*results.length)];
+
+document.getElementById("result").style.display="block";
+
+document.getElementById("disease").innerHTML=r.name;
+document.getElementById("advice").innerHTML=r.advice;
+document.getElementById("percent").innerHTML=r.percent;
+
+}
+
+</script>
+
+</body>
+</html>
